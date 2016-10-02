@@ -15,6 +15,7 @@
 * IRP를 처리한 이후에는 이미 파일이 훼손된 상태이므로 Pre에서 백업을 수행하여야 한다.
 * Pre 단계에서 현재 IRP가 발생한 파일에 대하여 유저모드의 fclose를 수행할 경우 데드락 발생 
 (IRP_MJ_CLEANUP까지 정상 실행되나 fclose가 반환을 하지 않음.)
+* Paging 파일과 같은 Memory Backup File에 대한 예외 처리를 할 것
 
 ### IRP_MJ_CREATE
 * FileObject가 생성되기 전이므로 파일을 직접 로드하여 분석하여야 한다.
