@@ -21,10 +21,10 @@
 
 ### IRP_MJ_SET_INFORMATION
 * FileObject가 이미 생성된 이후이므로 FltReadFile 등을 사용하여 데이터를 백업한다.
-* 멀티코어 환경에서 I/O가 여러번 일어날 경우 Error가 반환하므로 Async를 이용한다. => 처리 순서 확인 필요
+
 
 ### IRP_MJ_WRITE
 * FileObject가 이미 생성된 이후이므로 FltReadFile 등을 사용하여 데이터를 백업한다.
-* 멀티코어 환경에서 I/O가 여러번 일어날 경우 Error가 반환하므로 Async를 이용한다. => 처리 순서 확인 필요
+
 
 
