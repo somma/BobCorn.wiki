@@ -23,9 +23,23 @@
 ### IRP_MJ_SET_INFORMATION
 * FileObject가 이미 생성된 이후이므로 FltReadFile 등을 사용하여 데이터를 백업한다.
 
-
 ### IRP_MJ_WRITE
 * FileObject가 이미 생성된 이후이므로 FltReadFile 등을 사용하여 데이터를 백업한다.
 
 
+## 프로그램의 파일 수정 방식
+
+### notepad
+* 파일 저장시에는 IRP_MJ_WRITE
+
+### wordpad
+* 확장자에 따라서 다르게 동작
+* doc은 IRP_MJ_CREATE에서 file_overwrite 옵션을 사용
+* docx는 임시 파일에 write 후 I/O가 완료되면 기존 파일의 이름을 바꾼 뒤 삭제하고 임시 파일의 이름을 변경함.
+
+### 한글
+* hwp는 임시 파일에 write 후 I/O가 완료되면 기존 파일의 이름을 바꾼 뒤 삭제하고 임시 파일의 이름을 변경함.
+
+### explorer
+* 파일 복사 붙여넣기시 이름이 겹칠 경우  IRP_MJ_CREATE에서 file_overwrite 옵션을 사용
 
