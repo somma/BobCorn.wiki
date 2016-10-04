@@ -43,3 +43,11 @@
 ### explorer
 * 파일 복사 붙여넣기시 이름이 겹칠 경우  IRP_MJ_CREATE에서 file_overwrite 옵션을 사용
 
+#
+
+## 참고 자료
+
+### https://projects.honeynet.org/capture-hpc
+* 악성코드 행위 로깅 시스템
+* 생성되었다 제거된 파일을 백업함 => 결함 : write 발생시에 백업하지 않음. 내용을 지운 후 삭제시 우회 가능
+
