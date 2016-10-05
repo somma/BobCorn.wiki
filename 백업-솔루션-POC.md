@@ -43,6 +43,9 @@
 ### explorer
 * 파일 복사 붙여넣기시 이름이 겹칠 경우  IRP_MJ_CREATE에서 file_overwrite 옵션을 사용
 
+### mspaint
+* 임시 파일에 write 후 I/O가 완료되면 기존 파일에 덮어쓰기를 수행
+
 #
 
 ## 참고 자료
