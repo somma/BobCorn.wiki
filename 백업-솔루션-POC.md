@@ -63,6 +63,13 @@
 
 #
 
+## 주요 파일 보호 방법
+### 경로 접근 차단
+* IoQueryFileDosDeviceName를 이용하여 path를 Dos Name으로 단일화하여 차단
+* ACL 수정을 통한 유저 계정의 직접적인 접근 차단
+
+#
+
 ## 참고 자료
 
 ### https://projects.honeynet.org/capture-hpc
