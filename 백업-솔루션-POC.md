@@ -5,10 +5,12 @@
 
 ### 수정
 * IRP_MJ_WRITE
+* Memory mapped file에 쓰기가 발생한 경우 : 확인 방법 찾을 것
 
 ### 삭제
 * IRP_MJ_SET_INFORATION, SetFile.FileInformationClass == FileDispositionInformation && ((PFILE_DISPOSITION_INFORMATION)Iopb->Parameters.SetFileInformation.InfoBuffer)->DeleteFile == TRUE
 * IRP_MJ_CREATE, Parameters.Create.Options & FILE_DELETE_ON_CLOSE
+
 
 ## 백업 시점별 방법
 ### 공통
