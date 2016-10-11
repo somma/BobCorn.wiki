@@ -2,7 +2,7 @@
 ## 파일이 수정되는 경우
 ### 덮어쓰기
 * IRP_MJ_CREATE, (Parameters.Create.Options>>24) & FILE_OVERWRITE
-* IRP_MJ_SET_INFORMATION, SetFile.FileInformationClass == FileRenameInformation
+* IRP_MJ_SET_INFORMATION, SetFile.FileInformationClass == FileRenameInformation && ((PFILE_RENAME_INFORMATION)Iopb->Parameters.SetFileInformation.InfoBuffer)->ReplaceIfExists == TRUE
 
 ### 수정
 * IRP_MJ_WRITE
