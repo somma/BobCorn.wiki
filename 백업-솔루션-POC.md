@@ -1,12 +1,12 @@
-# 
+# 구현 방안
 ## 파일이 수정되는 경우
 ### 덮어쓰기
 * IRP_MJ_CREATE, (Parameters.Create.Options>>24) & FILE_OVERWRITE
-* IRP_MJ_SET_INFORMATION, SetFile.FileInformationClass == 
+* IRP_MJ_SET_INFORMATION, SetFile.FileInformationClass == FileRenameInformation
 
 ### 수정
 * IRP_MJ_WRITE
-* IRP_MJ_ACQUIRE_FOR_SECTION_SYNCHRONIZATION, 
+* IRP_MJ_ACQUIRE_FOR_SECTION_SYNCHRONIZATION, Iopb->Parameters.AcquireForSectionSynchronization.PageProtection & PAGE_READWRIT
 
 ### 삭제
 * IRP_MJ_SET_INFORATION, SetFile.FileInformationClass == FileDispositionInformation && ((PFILE_DISPOSITION_INFORMATION)Iopb->Parameters.SetFileInformation.InfoBuffer)->DeleteFile == TRUE
@@ -59,11 +59,11 @@
 * 파일 저장시에는 IRP_MJ_WRITE
 
 ### explorer
-* 파일 복사 붙여넣기시 이름이 겹칠 경우  IRP_MJ_CREATE에서 file_overwrite 옵션을 사용
+* 파일 복사 붙여넣기시 이름이 겹칠 경우  IRP_MJ_CREATE에서 file_overwrite 옵션을 사용하여 덮어쓰기를 수행
 * 파일 이동시 이름이 겹칠 경우 IRP_MJ_SET_INFORMATION에서 rename에 replace 옵션을 사용
 
 ### mspaint
-* 임시 파일에 write 후 I/O가 완료되면 기존 파일에 덮어쓰기를 수행
+* 임시 파일에 write 후 I/O가 완료되면 rename을 사용하여 기존 파일에 덮어쓰기를 수행
 
 #
 
@@ -75,12 +75,12 @@
 ### 파일 접근 차단
 * ACL 수정을 통한 유저 계정의 직접적인 접근 차단
 
-#
+# 기타 사항
 
 ## 진행 상황
 ToDo : 
 * FltGetFileNameInformation 기능 확인
-* Memory mapped file I/O 추가 분석
+* Memory mapped file I/O case 추가 분석
 
 진행 중 :
 * 그림판 I/O 분석
