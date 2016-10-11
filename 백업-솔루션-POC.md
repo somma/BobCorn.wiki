@@ -21,12 +21,16 @@
 * Paging 파일과 같은 Memory Backup File에 대한 예외 처리를 할 것
 
 ### IRP_MJ_CREATE
-* FileObject가 생성되기 전이므로 파일을 직접 로드하여 분석하여야 한다.
+* FileObject가 생성되기 전이므로 파일을 직접 로드하여 처리하여야 한다.
 
 ### IRP_MJ_SET_INFORMATION
-* FileObject가 이미 생성된 이후이므로 FltReadFile 등을 사용하여 데이터를 백업한다.
+* delete : FileObject가 이미 생성된 이후이므로 FltReadFile 등을 사용하여 데이터를 백업한다.
+* rename : 충돌하는 파일의 FileObject를 얻을 수 없으므로 파일을 직접 로드하여 처리하여야 한다.
 
 ### IRP_MJ_WRITE
+* FileObject가 이미 생성된 이후이므로 FltReadFile 등을 사용하여 데이터를 백업한다.
+
+### IRP_MJ_ACQUIRE_FOR_SECTION_SYNCHRONIZATION
 * FileObject가 이미 생성된 이후이므로 FltReadFile 등을 사용하여 데이터를 백업한다.
 
 
@@ -83,7 +87,7 @@ ToDo :
 * Memory mapped file I/O case 추가 분석
 
 진행 중 :
-* 그림판 I/O 분석
+* Case : Rename을 통한 Replace
 
 
 ## 참고 자료
