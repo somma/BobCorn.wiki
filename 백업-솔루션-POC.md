@@ -38,6 +38,7 @@
 ### 공통
 * 해당 확장자의 기본 연결 프로그램 설정 사용
 * 알려진 시스템 임시 파일 제외 (pagefile.sys, prefetch 파일 등)
+* FltQueryInformationFile의 FileHardLinkInformation 옵션을 이용한 Hard Link의 확장자 확인
 
 ### 이미지
 * 알려진 확장자 기반 필터링
@@ -75,7 +76,6 @@
 ### 경로 접근 차단
 * IoQueryFileDosDeviceName를 이용하여 path를 Dos Name으로 단일화하여 차단
 * FltGetFileNameInformation의 FLT_FILE_NAME_NORMALIZED 옵션을 이용한 경로 표준화 (검토 필요)
-
 ### 파일 접근 차단
 * ACL 수정을 통한 유저 계정의 직접적인 접근 차단
 
