@@ -87,7 +87,7 @@ ToDo :
 * Memory mapped file I/O case 추가 분석
 
 진행 중 :
-* Case : Rename을 통한 Replace
+* Case : 하드링크 내역 검사
 
 
 ## 참고 자료
